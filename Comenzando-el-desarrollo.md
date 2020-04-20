@@ -93,10 +93,20 @@ _forma_ _alternativa_:
 Un _package_ que viene en el _template_ y que nos ayudará en esta tarea es [`sequelize-cli`](https://github.com/sequelize/cli). Nos permitirá crear un archivo de modelo y la migración necesaria para crear la tabla correspondiente a este modelo. El comando es el siguiente:
 
 ```sh
+yarn sequelize model:create --name ong --attributes name:string,logo:string,email:string
+```
+o
+
+```sh
 ./node_modules/.bin/sequelize model:create --name ong --attributes name:string,logo:string,email:string
 ```
 
 Luego veremos un archivo `src/models/ong.js` y `src/migrations/<timestamp>-create-ong.js`. Es posible que quieras ajustar estos archivos generados por Sequelize, especialmente para agregar elementos que no es posible especificarlos desde la línea de comando (como índices, claves foráneas, restricciones como _not null_, etc). Luego de eso, sólo te quedará ejecutar la migración con el comando sequelize para correr todas las migraciones que aún no han sido aplicadas (en este caso, sólo la recién creada):
+
+```sh
+yarn sequelize db:migrate
+```
+o
 
 ```sh
 ./node_modules/.bin/sequelize db:migrate
@@ -111,6 +121,10 @@ yo @iic2513/template:seed add-ongs --create
 ```
 
 _forma_ _alternativa_:
+```sh
+yarn sequelize seed:create --name add-ongs
+```
+o
 
 ```sh
 ./node_modules/.bin/sequelize seed:create --name add-ongs
